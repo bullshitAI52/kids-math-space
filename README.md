@@ -24,8 +24,8 @@
 kids-math-space/
 ├─ docs/            静态网页版（GitHub Pages 就发这个目录）
 │  ├─ index.html    页面本体
-│  ├─ data.js       68 张卡的数据（标题、分类、要点、图片路径）
-│  └─ images/       网页版配图，card-01 … card-68，图片是齐的
+│  ├─ data.js       88 张卡的数据（标题、分类、要点、图片路径；专题卡的整页 HTML 也内嵌在这里）
+│  └─ images/       网页版配图，card-01 … card-72，图片是齐的（「函数」6 张新卡的配图以 data URI 内嵌在 data.js 里，见下方注意）
 ├─ client/          全栈空间版前端源码
 ├─ server/          全栈空间版后端源码
 ├─ drizzle/         全栈空间版数据库迁移 SQL
@@ -33,7 +33,7 @@ kids-math-space/
 └─ README.md        本文件
 ```
 
-注意：全栈空间版的种子卡配图原图在源码的 `server/assets/` 里，是 PNG 二进制文件，推送源码时没有入仓（推送通道只收文本文件）。网页版不受影响——`docs/images/` 里的 68 张图是完整的。如果以后要从本仓库重建全栈空间版，这批种子图需要从本机或 R2 备份补回。
+注意（二进制资产清单）：全栈空间版的种子卡配图原图在源码的 `server/assets/` 里，共 63 张 PNG 二进制文件，推送源码时没有入仓（推送通道只收文本文件），需要时从本机 `~/workspace/ts-spaces/xiao-hai-shu-xue-kong-jian/server/assets/` 或 R2 每日备份补回。其中 2026-11-29 新增的 6 张二次函数卡图是 `quad-basic.png`、`quad-axis.png`、`quad-vertex.png`、`quad-open.png`、`quad-delta.png`、`quad-complete.png`。网页版不受影响——`docs/images/` 里 card-01 … card-72 共 72 张图是完整的；「函数」6 张新知识卡的配图因同一通道限制，以 data URI 形式直接内嵌在 `docs/data.js` 的 `image` 字段里，网页版照常显示。另有一张「二次函数入门：拖一拖看抛物线」专题卡，它的整页 HTML 是文本，已完整内嵌在 `docs/data.js` 里（入仓）；这份 HTML 的源头是独立空间「二次函数入门」及其仓库 bullshitAI52/er-ci-han-shu，本仓库只存副本。空间图标 `icon.webp` 同为二进制未入仓，备份在本机空间源码目录与 R2。
 
 ## GitHub Pages 部署说明
 

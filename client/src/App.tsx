@@ -240,7 +240,22 @@ export function App() {
     seedV13.mutate();
   }, [library.data, seedV13]);
 
-  // One-time seeding of the practice questions (batches A–D, 3 per
+  // One-time seeding of the 二次函数 batch: new 函数 category, 6
+  // knowledge cards, and the interactive 二次函数入门 page stored as
+  // a 专题 card (the original page itself is not touched). Same
+  // pattern as the v13 seed: the action is idempotent server-side.
+  const seedV14Ref = useRef(false);
+  const seedV14 = useMutation({
+    mutationFn: () => api.seedLibraryV14({}),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["library"] }),
+  });
+  useEffect(() => {
+    if (!library.data || seedV14Ref.current) return;
+    seedV14Ref.current = true;
+    seedV14.mutate();
+  }, [library.data, seedV14]);
+
+  // One-time seeding of the practice questions (batches A–F, 3 per
   // card). The action only fills cards whose practice is still empty,
   // so user-written practice is never overwritten.
   const seedPracticeRef = useRef(false);

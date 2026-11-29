@@ -164,6 +164,26 @@ export const privileged = definePrivilegedContracts({
     }),
     timeoutMs: 30000,
   },
+  readSeedImagesV14: {
+    request: z.object({}),
+    response: z.object({
+      images: z.array(
+        z.object({
+          slot: z.string(),
+          dataBase64: z.string(),
+          mimeType: z.string(),
+        }),
+      ),
+    }),
+    timeoutMs: 30000,
+  },
+  readSeedPageV14: {
+    request: z.object({}),
+    response: z.object({
+      html: z.string(),
+    }),
+    timeoutMs: 30000,
+  },
 });
 
 // slot -> exact source for that starter card's image. Three cards use the
@@ -523,6 +543,22 @@ const SEED_FILES_V11: ReadonlyArray<{
   { slot: "polyTimesPoly", pathParts: [...ASSETS, "poly-times-poly.png"], mimeType: "image/png" },
 ];
 
+// slot -> exact source for the v14 batch (2026-11-29): 6 new 二次函数
+// cards filed under the new 函数 category. All six are redrawn clean
+// diagrams in server/assets/.
+const SEED_FILES_V14: ReadonlyArray<{
+  slot: string;
+  pathParts: string[];
+  mimeType: string;
+}> = [
+  { slot: "quadBasic", pathParts: [...ASSETS, "quad-basic.png"], mimeType: "image/png" },
+  { slot: "quadAxis", pathParts: [...ASSETS, "quad-axis.png"], mimeType: "image/png" },
+  { slot: "quadVertex", pathParts: [...ASSETS, "quad-vertex.png"], mimeType: "image/png" },
+  { slot: "quadOpen", pathParts: [...ASSETS, "quad-open.png"], mimeType: "image/png" },
+  { slot: "quadDelta", pathParts: [...ASSETS, "quad-delta.png"], mimeType: "image/png" },
+  { slot: "quadComplete", pathParts: [...ASSETS, "quad-complete.png"], mimeType: "image/png" },
+];
+
 function readSeedFiles(
   files: ReadonlyArray<{ slot: string; pathParts: string[]; mimeType: string }>,
 ): Array<{ slot: string; dataBase64: string; mimeType: string }> {
@@ -568,6 +604,25 @@ export const privilegedHandlers = definePrivilegedHandlers(privileged, {
   },
   async readSeedImagesV11() {
     return { images: readSeedFiles(SEED_FILES_V11) };
+  },
+  async readSeedImagesV14() {
+    return { images: readSeedFiles(SEED_FILES_V14) };
+  },
+  async readSeedPageV14() {
+    // The 二次函数入门 interactive page, already built as its own
+    // static space (er-ci-han-shu-ru-men) and published to GitHub
+    // Pages. READ-ONLY here: the seed stores a copy of its HTML on a
+    // 专题 card inside this space; the source file and the published
+    // page are never written to.
+    const path = join(
+      homedir(),
+      "workspace",
+      "ts-spaces",
+      "er-ci-han-shu-ru-men",
+      "index.html",
+    );
+    if (!existsSync(path)) return { html: "" };
+    return { html: readFileSync(path, "utf8") };
   },
   async readSeedPagesV13() {
     const home = homedir();

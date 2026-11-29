@@ -954,6 +954,79 @@ const SEED_CARDS_V13: ReadonlyArray<{
   },
 ];
 
+// The v14 batch (2026-11-29): 二次函数 filed into this space under a
+// new 「函数」 category, per the user's request. Six knowledge cards
+// distilled from the 二次函数入门 page the user already built and
+// approved (its own wording and worked example y = x² − 2x − 3), each
+// with a redrawn clean diagram and 3 practice questions in
+// PRACTICE_F below; plus one 专题 card that stores a copy of that
+// page's HTML so the interactive lab opens inside this space. The
+// original page (static space + GitHub Pages) is not touched.
+const SEED_CARDS_V14: ReadonlyArray<{
+  slot: string;
+  title: string;
+  categoryName: string;
+  points: string;
+}> = [
+  {
+    slot: "quadBasic",
+    title: "二次函数是什么：抛物线长什么样",
+    categoryName: "函数",
+    points:
+      "形如 y = ax² + bx + c（a ≠ 0）的函数叫二次函数，它的图像是一条抛物线。a 是 x² 前面的数（二次项系数），b 是 x 前面的数（一次项系数），c 是单独的数（常数项），也是图像与 y 轴交点的高度。例：y = x² − 2x − 3 里 a = 1、b = −2、c = −3。a = 0 时 x² 项消失，就变成一条直线，不再是二次函数。",
+  },
+  {
+    slot: "quadAxis",
+    title: "对称轴公式：x = −b/(2a)",
+    categoryName: "函数",
+    points:
+      "抛物线左右对称，中间那条竖直的折痕线叫对称轴，公式是 x = −b/(2a)，口诀「负 b 除以 2a」。例：y = x² − 2x − 3，x = −(−2) ÷ (2×1) = 1，对称轴是直线 x = 1。注意：c 不参与算对称轴；轴两边等距离的点，y 一样高，比如 (0, −3) 和 (2, −3)。",
+  },
+  {
+    slot: "quadVertex",
+    title: "顶点与顶点式：直接读顶点",
+    categoryName: "函数",
+    points:
+      "抛物线的最高点或最低点叫顶点。写成顶点式 y = a(x − h)² + k，顶点就是 (h, k)，对称轴是 x = h，一眼就能读出来。例：y = (x − 1)² − 4 的顶点是 (1, −4)。顶点式就是把 y = ax² 先左右移 h、再上下移 k 搬了个家。防错：h 变号读——(x + 2)² 是 (x − (−2))²，h = −2；k 原样读，符号照抄。",
+  },
+  {
+    slot: "quadOpen",
+    title: "开口方向和宽窄：全看 a",
+    categoryName: "函数",
+    points:
+      "a > 0 开口向上（像笑脸 ∪），顶点是最低点，函数有最小值；a < 0 开口向下（像撇嘴 ∩），顶点是最高点，函数有最大值。|a| 越大开口越窄，|a| 越小开口越宽。a 的符号和大小只管形状，不管位置——位置由 h、k（也就是 b、c）决定。",
+  },
+  {
+    slot: "quadDelta",
+    title: "判别式 Δ：和 x 轴碰几次",
+    categoryName: "函数",
+    points:
+      "Δ = b² − 4ac 决定抛物线和 x 轴的交点个数：Δ > 0 碰 2 次（两个交点）；Δ = 0 碰 1 次（顶点正好落在 x 轴上）；Δ < 0 不碰（没有交点）。例：y = x² − 2x − 3，Δ = (−2)² − 4×1×(−3) = 16 > 0，所以碰 2 次，交点是 (−1, 0) 和 (3, 0)。",
+  },
+  {
+    slot: "quadComplete",
+    title: "配方法：一般式变顶点式",
+    categoryName: "函数",
+    points:
+      "把一般式 y = ax² + bx + c 变成顶点式，靠配方法：① 把 x² 和 x 项先拎出来（a 不是 1 时先提出 a）；② 括号里加上「一次项系数一半的平方」，同时减去它，式子不变；③ 括号里凑成 (x − h)²；④ 合并常数得到 k。例：x² − 2x − 3 = (x² − 2x + 1) − 1 − 3 = (x − 1)² − 4，顶点 (1, −4) 立刻读出。捷径：h = −b/(2a)，再把 x = h 代回原式算出 k。",
+  },
+];
+
+// The 专题 card of the v14 batch: the interactive 二次函数入门 page
+// itself, stored as contentHtml (same mechanism as the v13 tutorial
+// cards). slot is null in the SEED_CARDS_V14 sense — its content comes
+// from readSeedPageV14, not from an image.
+const QUAD_LAB_CARD: {
+  title: string;
+  categoryName: string;
+  points: string;
+} = {
+  title: "二次函数入门：拖一拖看抛物线",
+  categoryName: "函数",
+  points:
+    "会动的二次函数实验室：拖动 a、b、c 三根滑杆，抛物线、对称轴、顶点和交点全都实时跟着变；还有对称轴与顶点式怎么算、配方法五步、顶点式专区和随堂练习。就是之前单独做的那个网页，原样收进空间——点开在空间里直接玩，不用跳出去；原来的网页一点没动。",
+};
+
 const cardContentResponse = z.object({
   kind: z.enum(["page", "comic", "none"]),
   html: z.string().nullable(),
@@ -1566,6 +1639,60 @@ const PRACTICE_E: PracticeDef[] = [
   },
 ];
 
+// Practice for the v14 二次函数 cards (2026-11-29, batch F): 基础 /
+// 变式 / 易错 one each. Every answer computed and checked by hand
+// (roots verified by substitution, vertex forms by expansion).
+const PRACTICE_F: PracticeDef[] = [
+  {
+    title: "二次函数是什么：抛物线长什么样",
+    items: [
+      { q: "在 y = 2x² + 4x − 1 中，a、b、c 分别是几？", a: "a = 2（站在 x² 前面），b = 4（站在 x 前面），c = −1（单独的数，连符号一起读）。" },
+      { q: "y = −x² + 3 里 b 是几？a 和 c 呢？", a: "没有一次项，b = 0；a = −1（x² 前面是 −1，1 可以不写），c = 3。" },
+      { q: "y = 3x + 2 是二次函数吗？为什么？", a: "不是。它没有 x² 项（a = 0），是一次函数，图像是直线不是抛物线。" },
+    ],
+  },
+  {
+    title: "对称轴公式：x = −b/(2a)",
+    items: [
+      { q: "求 y = x² + 4x + 1 的对称轴。", a: "x = −b/(2a) = −4 ÷ (2×1) = −2，对称轴是直线 x = −2。" },
+      { q: "求 y = 2x² − 8x + 3 的对称轴。", a: "x = −(−8) ÷ (2×2) = 8 ÷ 4 = 2，对称轴是直线 x = 2。b 是 −8，−b 要先变号成 8。" },
+      { q: "抛物线的对称轴是 x = 1，点 (0, 5) 在抛物线上，它关于对称轴的对称点是哪个？y 是几？", a: "(2, 5)。(0, 5) 在轴左边 1 格，对称点在轴右边 1 格，x = 2；轴两边等距离的点 y 一样高，还是 5。" },
+    ],
+  },
+  {
+    title: "顶点与顶点式：直接读顶点",
+    items: [
+      { q: "y = (x − 3)² + 2 的顶点和对称轴分别是？", a: "顶点 (3, 2)，对称轴 x = 3。h = 3、k = 2，直接读。" },
+      { q: "y = 2(x + 1)² − 5 的顶点是 (1, −5) 吗？", a: "不是。(x + 1)² 要看成 (x − (−1))²，h = −1（变号读），顶点是 (−1, −5)；k = −5 原样读，这部分对了。" },
+      { q: "一个二次函数的顶点是 (2, −3)、a = 1，写出它的顶点式。", a: "y = (x − 2)² − 3。h = 2 写成 (x − 2)，k = −3 照符号写在最后。" },
+    ],
+  },
+  {
+    title: "开口方向和宽窄：全看 a",
+    items: [
+      { q: "y = −3x² + 1 开口向哪？顶点是最高点还是最低点？", a: "a = −3 < 0，开口向下，顶点是最高点，函数有最大值。" },
+      { q: "y = x² 和 y = 3x²，谁的开口更窄？", a: "y = 3x² 更窄。|a| 越大开口越窄：3 > 1，所以 3x² 窄。" },
+      { q: "把 y = −x² 的 a 改成 −0.5，开口方向变吗？宽窄呢？", a: "方向不变，a 还是负数，仍然开口向下；|a| 从 1 变成 0.5，变小了，开口变宽。" },
+    ],
+  },
+  {
+    title: "判别式 Δ：和 x 轴碰几次",
+    items: [
+      { q: "y = x² − 4x + 4 与 x 轴碰几次？", a: "Δ = (−4)² − 4×1×4 = 16 − 16 = 0，碰 1 次（顶点正好落在 x 轴上）。" },
+      { q: "y = x² + 2x + 5 与 x 轴碰几次？", a: "Δ = 2² − 4×1×5 = 4 − 20 = −16 < 0，不碰，没有交点。" },
+      { q: "y = x² − 5x + 6 和 x 轴的两个交点是哪两个？", a: "Δ = 25 − 24 = 1 > 0，碰 2 次。解 x² − 5x + 6 = 0 得 x = 2 和 x = 3（代回验算：4 − 10 + 6 = 0 ✓，9 − 15 + 6 = 0 ✓），交点是 (2, 0) 和 (3, 0)。" },
+    ],
+  },
+  {
+    title: "配方法：一般式变顶点式",
+    items: [
+      { q: "用配方法把 y = x² + 6x + 5 化成顶点式，并读出顶点。", a: "加 (6÷2)² = 9 再减 9：(x² + 6x + 9) − 9 + 5 = (x + 3)² − 4，顶点 (−3, −4)。展开验算：x² + 6x + 9 − 4 = x² + 6x + 5 ✓。" },
+      { q: "用捷径法求 y = x² − 4x + 3 的顶点。", a: "h = −b/(2a) = 4 ÷ 2 = 2；把 x = 2 代回：k = 4 − 8 + 3 = −1。顶点 (2, −1)。" },
+      { q: "配方时 x² − 2x 要加几才能凑成完全平方？加了以后还要做什么？", a: "加 (−2 ÷ 2)² = 1，凑成 (x − 1)²。加了 1 必须再减 1，式子的值才不变——只加不减是最常见的错。" },
+    ],
+  },
+];
+
 const PRACTICE_BATCHES: ReadonlyArray<{
   key: string;
   defs: PracticeDef[];
@@ -1575,6 +1702,7 @@ const PRACTICE_BATCHES: ReadonlyArray<{
   { key: "practice_seeded_c", defs: PRACTICE_C },
   { key: "practice_seeded_d", defs: PRACTICE_D },
   { key: "practice_seeded_e", defs: PRACTICE_E },
+  { key: "practice_seeded_f", defs: PRACTICE_F },
 ];
 
 // ---------- helpers ----------
@@ -2593,6 +2721,109 @@ export const Actions = {
     },
   }),
 
+  seedLibraryV14: defineAction({
+    description:
+      "把二次函数归入本空间：新建分类「函数」，放入 6 张二次函数知识卡（配图全部重画成干净示意图），并把已做好的「二次函数入门」互动网页原样存成一张专题卡（在空间里点开就能拖滑杆玩）；原网页和它已发布的页面一律不动。只在从未播种过 v14 时执行，同名卡已存在则跳过，不会覆盖用户后来的修改。",
+    request: z.object({}),
+    response: seedResponse,
+    privileged: [privileged.readSeedImagesV14, privileged.readSeedPageV14],
+    handler: async (ctx): Promise<z.infer<typeof seedResponse>> => {
+      const db = ctx.db<typeof schema>();
+      const seededRows = await db
+        .select()
+        .from(schema.meta)
+        .where(eq(schema.meta.key, "seeded_v14"))
+        .limit(1);
+      if (seededRows.length > 0) {
+        return { seeded: false, seeded_cards: 0 };
+      }
+
+      for (const preset of PRESET_CATEGORIES) {
+        await db
+          .insert(schema.categories)
+          .values(preset)
+          .onConflictDoNothing();
+      }
+      // The new 函数 category (skip if it somehow already exists —
+      // e.g. the user added it by hand). Blue matches the parabola
+      // color used across the quadratic diagrams and page.
+      const beforeCats = await db.select().from(schema.categories);
+      if (!beforeCats.some((c) => c.name === "函数")) {
+        const maxSort = beforeCats.reduce(
+          (m, c) => Math.max(m, c.sortOrder),
+          -1,
+        );
+        await db
+          .insert(schema.categories)
+          .values({ name: "函数", color: "blue", sortOrder: maxSort + 1 })
+          .onConflictDoNothing();
+      }
+      const catRows = await db.select().from(schema.categories);
+      const catByName = new Map(catRows.map((c) => [c.name, c]));
+
+      const { images } = await ctx.executePrivileged(
+        privileged.readSeedImagesV14,
+        {},
+      );
+      const imageBySlot = new Map(images.map((i) => [i.slot, i]));
+
+      const existingTitles = new Set(
+        (await db.select({ title: schema.cards.title }).from(schema.cards)).map(
+          (r) => r.title,
+        ),
+      );
+
+      let seededCards = 0;
+      for (const def of SEED_CARDS_V14) {
+        const cat = catByName.get(def.categoryName);
+        if (!cat || existingTitles.has(def.title)) continue;
+        let blobKey: string | null = null;
+        const img = imageBySlot.get(def.slot);
+        if (img) {
+          blobKey = `cards/seed-v14-${def.slot}`;
+          await ctx.blobs.put(blobKey, Buffer.from(img.dataBase64, "base64"), {
+            contentType: img.mimeType,
+          });
+        }
+        await db.insert(schema.cards).values({
+          title: def.title,
+          points: def.points,
+          categoryId: cat.id,
+          imageBlobKey: blobKey,
+        });
+        seededCards += 1;
+      }
+
+      // The interactive lab as a 专题 card: a copy of the page's HTML
+      // stored on the card (read-only source; the original page and
+      // its published copy stay exactly as they are).
+      const labCat = catByName.get(QUAD_LAB_CARD.categoryName);
+      if (labCat && !existingTitles.has(QUAD_LAB_CARD.title)) {
+        const { html } = await ctx.executePrivileged(
+          privileged.readSeedPageV14,
+          {},
+        );
+        if (html) {
+          await db.insert(schema.cards).values({
+            title: QUAD_LAB_CARD.title,
+            points: QUAD_LAB_CARD.points,
+            categoryId: labCat.id,
+            imageBlobKey: null,
+            contentHtml: html,
+          });
+          seededCards += 1;
+        }
+      }
+
+      await db
+        .insert(schema.meta)
+        .values({ key: "seeded_v14", value: "1" })
+        .onConflictDoNothing();
+      ctx.invalidateQueries();
+      return { seeded: true, seeded_cards: seededCards };
+    },
+  }),
+
   getCardContent: defineAction({
     description:
       "读取一张专题卡的内部内容：教程卡返回存好的完整 HTML（前端用沙箱 iframe 打开），漫画卡返回页图文件名清单（前端按顺序从 GitHub 仓库直读翻页）；普通卡返回 none。",
@@ -2619,7 +2850,7 @@ export const Actions = {
 
   seedPractice: defineAction({
     description:
-      "给五批共 72 张卡补上每张 3 道练习题（批次 A 乘法公式/因式分解/方程、B 数与计算/应用题、C 几何、D 编程、E 整式运算）；每批只播一次（meta 标记），且只给练习还为空的卡填写，用户自己写过或改过的练习不会被覆盖，其他字段一律不动。",
+      "给六批共 78 张卡补上每张 3 道练习题（批次 A 乘法公式/因式分解/方程、B 数与计算/应用题、C 几何、D 编程、E 整式运算、F 函数·二次函数）；每批只播一次（meta 标记），且只给练习还为空的卡填写，用户自己写过或改过的练习不会被覆盖，其他字段一律不动。",
     request: z.object({}),
     response: seedResponse,
     handler: async (ctx): Promise<z.infer<typeof seedResponse>> => {
