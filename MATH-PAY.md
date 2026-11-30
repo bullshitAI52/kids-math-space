@@ -10,8 +10,8 @@
 - 会员：PB 新增集合 `memberships`（user/product/orderId/payNum/email），规则为
   只能看/建自己的记录。付款确认后前端自动写入 product='math' 的一条。
 - 白名单：zwm64920093@gmail.com、64920093@qq.com 登录即会员（脚本内常量）。
-- 免费额度：卡片墙只显示前 12 张，其余隐藏并显示开通瓷砖；专题卡片对非会员拦截
-  点击（脚本常量 FREE_LIMIT，改数字即可调整）。
+- 免费额度（WEIMING 2026-12-01 定）：每个分类只免费第一张（按卡片上的分类标签
+  判定），其余隐藏并显示开通瓷砖；专题卡片对非会员一律拦截点击。
 - 支付：XPay 经 http://107.172.32.153/xpay-api/（nginx 反代 :8888，已给
   Origin http://107.172.32.153:8808 加 CORS 响应头，nginx 配置备份
   /root/nginx-default-backup-mathpay-20261201.conf）。价格 ¥5（XPay 最低额）。

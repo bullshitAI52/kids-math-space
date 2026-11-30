@@ -5,7 +5,6 @@
   var XPAY_API = 'http://107.172.32.153/xpay-api';
   var XPAY_PAGE = 'http://107.172.32.153:8888/wechat';
   var PRODUCT = 'math';
-  var FREE_LIMIT = 12;
   var WHITELIST = ['zwm64920093@gmail.com', '64920093@qq.com'];
   var LS_AUTH = 'mathAuthV1', LS_ORDER = 'mathOrderV1';
 
@@ -196,7 +195,7 @@
       '<div style="font-size:17px;font-weight:700;margin-bottom:6px">开通数学完整版</div>' +
       '<table style="width:100%;border-collapse:collapse;font-size:13px;margin:8px 0">' +
       '<tr style="background:#f5f5f5"><th style="text-align:left;padding:6px 8px">权益</th><th style="padding:6px 8px">免费版</th><th style="padding:6px 8px">完整版</th></tr>' +
-      '<tr><td style="padding:6px 8px">知识卡片</td><td style="text-align:center">前 ' + FREE_LIMIT + ' 张</td><td style="text-align:center">全部</td></tr>' +
+      '<tr><td style="padding:6px 8px">知识卡片</td><td style="text-align:center">每个分类第一张</td><td style="text-align:center">全部</td></tr>' +
       '<tr style="background:#fafafa"><td style="padding:6px 8px">专题教程 / 漫画数学</td><td style="text-align:center">—</td><td style="text-align:center">✓</td></tr>' +
       '<tr><td style="padding:6px 8px">换设备</td><td style="text-align:center">—</td><td style="text-align:center">登录即恢复</td></tr>' +
       '</table>' +
@@ -270,14 +269,24 @@
   /* ---------- gating ---------- */
   function findGrid() { return document.querySelector('main div.grid'); }
 
+  function cardCategory(el) {
+    var pill = el.querySelector('span[style*="background-color"]');
+    return pill ? pill.textContent.trim() : '__none__';
+  }
+
   function applyGate() {
     var grid = findGrid();
     if (!grid) return;
     var kids = Array.prototype.slice.call(grid.children);
     var tile = document.getElementById('mp-unlock-tile');
-    kids.forEach(function (el, i) {
+    var seenCat = {};
+    kids.forEach(function (el) {
       if (el.id === 'mp-unlock-tile') return;
-      el.style.display = (!member && i >= FREE_LIMIT) ? 'none' : '';
+      // 免费规则（WEIMING 2026-12-01 定）：每个分类只免费第一张，其余隐藏
+      var cat = cardCategory(el);
+      var isFirstOfCat = !seenCat[cat];
+      seenCat[cat] = true;
+      el.style.display = (!member && !isFirstOfCat) ? 'none' : '';
       // topic lock: capture clicks on cards that carry the 专题 badge
       if (!el.dataset.mpBound) {
         el.dataset.mpBound = '1';
@@ -298,7 +307,7 @@
         tile.style.cssText = 'border:3px dashed #f59e0b;border-radius:18px;background:#FFF9F0;color:#333;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 14px;text-align:center;cursor:pointer;min-height:150px';
         tile.innerHTML = '<div style="font-size:30px">🔒</div>' +
           '<div style="font-weight:800;font-size:16px">还有更多卡片和专题</div>' +
-          '<div style="color:#888;font-size:13px">开通完整版 ¥5，全部解锁</div>' +
+          '<div style="color:#888;font-size:13px">每个分类可免费看第一张 · 开通完整版 ¥5 解锁全部</div>' +
           '<div style="background:#07c160;color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px">开通完整版</div>';
         tile.onclick = openPayFlow;
         grid.appendChild(tile);
