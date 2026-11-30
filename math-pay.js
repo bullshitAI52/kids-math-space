@@ -81,6 +81,7 @@
       b.onclick = fn;
       return b;
     }
+    bar.appendChild(mkBtn('使用说明', '#6b7280', function () { openModal('help'); }));
     if (!auth) {
       bar.appendChild(mkBtn('登录 / 注册', '#f59e0b', function () { openModal('auth'); }));
     } else {
@@ -109,7 +110,8 @@
   function closeModal() { mask.style.display = 'none'; stopPoll(); }
   function openModal(view, data) {
     mask.style.display = 'flex';
-    if (view === 'auth') renderAuth();
+    if (view === 'help') renderHelp();
+    else if (view === 'auth') renderAuth();
     else if (view === 'plan') renderPlan();
     else if (view === 'waiting') renderWaiting(data);
     else if (view === 'member') renderMember();
@@ -137,6 +139,20 @@
   }
   function cancelBtn() {
     return '<button class="mp-cancel" style="width:100%;background:none;border:none;color:#888;padding:10px;font-size:13px;cursor:pointer">取消</button>';
+  }
+
+  function renderHelp() {
+    card.innerHTML =
+      '<div style="font-size:17px;font-weight:700;margin-bottom:8px">使用说明</div>' +
+      '<div style="font-size:13.5px;line-height:1.8;color:#333">' +
+      '<b>这个站是干嘛的</b><br>给孩子看的数学知识卡片墙：88 张知识卡（每张配 3 道练习），还有专题教程和《漫画数学王》。<br>' +
+      '<b>要注册吗</b><br>点右上角「登录 / 注册」，填邮箱和密码就行，免费。和背单词是同一个账号，注册一次两个站都能用。<br>' +
+      '<b>不花钱能看多少</b><br>每个分类的第一张卡免费看，专题和其余卡片要开通完整版。<br>' +
+      '<b>怎么开通完整版（¥5）</b><br>1. 先登录<br>2. 点「开通完整版 ¥5」，会打开付款页<br>3. 微信扫码付 5 元，<b>备注里填上你的订单标识号</b>（付款页和等待框里都有）<br>4. 站长在邮箱里确认收款后自动开通，一般几分钟。开通跟账号走，换设备登录这个账号还是会员。<br>' +
+      '<b>付了钱没开通？</b><br>先等几分钟，在等待框点「刷新状态」；还不行，把你的订单标识号发给站长：QQ 邮箱 64920093@qq.com。<br>' +
+      '<b>凌晨付不了款？</b><br>收款系统每天凌晨 1 点到早上 8 点休息，那段时间建不了单，白天再来就行。<br>' +
+      '</div>' + bigBtn('mp-ok', '知道了', '#07c160');
+    card.querySelector('.mp-ok').onclick = closeModal;
   }
 
   function renderAuth() {
